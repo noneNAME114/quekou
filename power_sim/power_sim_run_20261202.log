@@ -1,0 +1,17 @@
+[skip] p0.005_c60000_n300000 hetero=None already done
+[skip] p0.005_c60000_n300000 hetero=1.0 already done
+[skip] p0.005_c60000_n1000000 hetero=None already done
+[skip] p0.005_c60000_n1000000 hetero=1.0 already done
+[skip] p0.005_c200000_n300000 hetero=None already done
+[skip] p0.005_c200000_n300000 hetero=1.0 already done
+[skip] p0.005_c200000_n1000000 hetero=None already done
+[skip] p0.005_c200000_n1000000 hetero=1.0 already done
+[skip] p0.02_c60000_n300000 hetero=None already done
+[skip] p0.02_c60000_n300000 hetero=1.0 already done
+[skip] p0.02_c60000_n1000000 hetero=None already done
+[skip] p0.02_c60000_n1000000 hetero=1.0 already done
+[skip] p0.02_c200000_n300000 hetero=None already done
+[skip] p0.02_c200000_n300000 hetero=1.0 already done
+[   807s] done p0.02_c200000_n1000000 hetero=None
+[  1604s] done p0.02_c200000_n1000000 hetero=1.0
+ALL DONE in 1604s -> /home/hatch/workspace/zhihu_hackathon/power_sim

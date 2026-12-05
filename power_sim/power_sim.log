@@ -1,0 +1,16 @@
+[   299s] done p0.005_c60000_n300000 hetero=None
+--- restart 2026-12-01 19:32:13 with checkpointing ---
+[   285s] done p0.005_c60000_n300000 hetero=None
+[   568s] done p0.005_c60000_n300000 hetero=1.0
+[   879s] done p0.005_c60000_n1000000 hetero=None
+[  1183s] done p0.005_c60000_n1000000 hetero=1.0
+[  1919s] done p0.005_c200000_n300000 hetero=None
+[  2680s] done p0.005_c200000_n300000 hetero=1.0
+[  3471s] done p0.005_c200000_n1000000 hetero=None
+[  4251s] done p0.005_c200000_n1000000 hetero=1.0
+[  4542s] done p0.02_c60000_n300000 hetero=None
+[  4832s] done p0.02_c60000_n300000 hetero=1.0
+[  5187s] done p0.02_c60000_n1000000 hetero=None
+[  5497s] done p0.02_c60000_n1000000 hetero=1.0
+[  6256s] done p0.02_c200000_n300000 hetero=None
+[  7016s] done p0.02_c200000_n300000 hetero=1.0
