@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开奖页 · 缺口</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/card.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="auditbar">
+  <div class="wrap">
+    <span>预注册 <b>commit <span class="num">3982af69</span> · 签名标签 <span class="num">prereg-v3.2</span></b></span>
+    <span>语料 SHA-256 <button type="button" class="hashcopy num" data-hash="9b09ef9a58669317da424df7dad0b2dbe00fe9c29b47662ed1e1475b70228f23" title="点击复制完整哈希">9b09ef9a…2f23</button></span>
+    <span>语料 <b class="num">9,523,976</b> 篇（标题与摘要）</span>
+    <span><b>回测与证据链生成全程未使用大模型</b></span>
+    <span><a href="method.html">方法与审计</a></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sitenav" aria-label="站点">
+    <a class="sitenav__brand" href="index.html">缺口</a>
+    <a href="index.html">首屏</a>
+    <a href="awards.html" aria-current="page">开奖页</a>
+    <a href="checkup.html">概念体检</a>
+    <a href="method.html">方法与审计</a>
+  </nav>
+</div>
+
+<main class="wrap page">
+
+  <section>
+    <h1 class="page__title">开奖页</h1>
+    <p class="lede">押注写在 2019 年之前，判卷用 2019–2022 年的真实论文。命中与未命中同表列出、按预定排名排序，本页不做任何挑选。</p>
+    <div id="mock-slot" style="margin-top: var(--sp-3);"></div>
+    <div class="awards-headline" style="margin-top: var(--sp-4);">
+      <p class="big">预测 <span id="tot-predicted">[待填]</span> 对 · 命中 <span class="hit" id="tot-hits">[待填]</span> 对</p>
+    </div>
+    <div class="bars" id="bars" aria-label="与基线对比"></div>
+    <p class="lede" style="font-size: var(--fs-small);">对照基线在预注册里先写死：度数匹配随机基线控制概念的热门程度，随机概念对基线控制库的整体交叉率。只报命中数与预测数，不报脱离分母的单一百分比。</p>
+  </section>
+
+  <section aria-label="完整清单">
+    <h2 class="page__title" style="font-size: var(--fs-h2);">完整清单</h2>
+    <label class="filterline" style="margin-top: var(--sp-3);">
+      <input type="checkbox" id="only-miss"> 仅看未命中
+    </label>
+    <div class="restable-wrap">
+      <table class="restable">
+        <thead>
+          <tr><th scope="col">排名</th><th scope="col">概念对</th><th scope="col">状态</th><th scope="col">验证年份</th><th scope="col">查看卡片</th></tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sealed" aria-label="封存集预告">
+    <div>
+      <h3>封存集 · 未开封</h3>
+      <dl>
+        <div><dt>内容</dt><dd>2023–2025 年论文 <span class="num">55,039</span> 篇（2023 年 <span class="num">15,852</span> · 2024 年 <span class="num">18,526</span> · 2025 年 <span class="num">20,661</span>）</dd></div>
+        <div><dt>封存时间</dt><dd><span class="num">2026-12-05</span>，在任何调参开始之前</dd></div>
+        <div><dt>封存规则</dt><dd>不参与词表构建、参数调整与回测 B；揭晓时按预注册规则一次性评测，规则先于结果存在。</dd></div>
+        <div><dt>文件哈希</dt><dd class="hashline">SHA-256 810e958845eb57af88532758bdc5dc9f0ef9f7cbd1b9218897db6519eb56e6c7</dd></div>
+      </dl>
+    </div>
+    <div class="reveal">
+      <span>揭晓日期</span>
+      <span class="date">2026-12-19</span>
+      <span>决赛现场开奖</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <p class="gapbar">在本库 952 万篇论文标题与摘要中未检出共现。</p>
+  <footer class="sitefoot">
+    <span>《缺口》 · 选题检出与可行性体检</span>
+    <span>语料：论文标题与摘要 · 三个公开来源</span>
+  </footer>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var Q = window.Quekou;
+  var fmt = function (v) { return v == null ? "[待填]" : v; };
+  var fmtRate = function (m) {
+    if (m.rate == null) return "[待填]";
+    return (m.rate * 100).toFixed(1) + "%（" + m.hits + " / " + m.total + "）";
+  };
+  Q.loadData("awards").then(function (data) {
+    Q.mockBanner(data, document.getElementById("mock-slot"));
+    document.getElementById("tot-predicted").textContent = fmt(data.totals.predicted);
+    document.getElementById("tot-hits").textContent = fmt(data.totals.hits);
+    document.getElementById("bars").innerHTML = (data.methods || []).map(function (m) {
+      var w = m.rate == null ? 0 : Math.max(0, Math.min(100, m.rate * 100));
+      return '<div class="bar-row"><span class="bar-row__name' + (m.kind === "method" ? " method" : "") + '">' +
+        Q.esc(m.name) + '</span><div class="bar"><div class="bar__fill' +
+        (m.kind === "method" ? " method" : "") + '" style="width:' + w + '%"></div></div>' +
+        '<span class="bar-row__val">' + fmtRate(m) + '</span></div>';
+    }).join("");
+    var tbody = document.getElementById("results-body");
+    function render() {
+      var onlyMiss = document.getElementById("only-miss").checked;
+      tbody.innerHTML = (data.results || []).filter(function (r) {
+        return !onlyMiss || r.state === "miss";
+      }).map(function (r) {
+        var st = r.state === "hit"
+          ? '<span class="st-hit">命中</span>' : '<span class="st-miss">未命中</span>';
+        var link = r.card_id
+          ? '<a href="card.html?id=' + encodeURIComponent(r.card_id) + '">查看</a>' : "—";
+        return '<tr><td class="num">' + r.rank + '</td><td>' + Q.esc(r.a) + " × " + Q.esc(r.b) +
+          '</td><td>' + st + '</td><td class="num">' + (r.verify_year == null ? "—" : r.verify_year) +
+          '</td><td>' + link + '</td></tr>';
+      }).join("");
+    }
+    document.getElementById("only-miss").addEventListener("change", render);
+    render();
+  });
+})();
+</script>
+</body>
+</html>

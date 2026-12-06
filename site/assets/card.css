@@ -1,0 +1,276 @@
+/* ==========================================================================
+   选题卡组件 card.css(依赖 tokens.css)
+   视觉权重:概念对 > 排名/状态标签 > 口径句 > 证据链 > 论文/曲线/路线 > 导出
+   状态:通过 data-state="hit" | "miss" 区分,结构完全一致,未命中不弱化。
+   ========================================================================== */
+
+.card {
+  background: var(--surface);
+  border: var(--line) solid var(--line-color);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  padding: var(--sp-4);
+  color: var(--text);
+}
+
+/* ---------- 1 + 2. 头部:概念对 + 状态标签 ---------- */
+.card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.card__pair { flex: 1 1 20rem; min-width: 0; }
+
+.pair {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.pair__node { min-width: 0; }
+.pair__name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+.pair__sub {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-2);
+}
+
+/* 两概念之间的砖红细线,中间断开:这就是"缺口"本身 */
+.pair__link {
+  flex: 1 1 4rem;
+  min-width: 3rem;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);          /* 断口宽度 */
+}
+.pair__link::before,
+.pair__link::after {
+  content: "";
+  flex: 1 1 0;
+  height: var(--line);
+  background: var(--accent-gap);
+}
+
+/* 状态标签:描边 + 文字 + 颜色,三重编码,不用奖牌/星星 */
+.tag {
+  display: inline-block;
+  margin: 0;
+  padding: 2px var(--sp-2);
+  border: var(--line) solid currentColor;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+.tag--hit  { color: var(--status-hit); }
+.tag--miss { color: var(--status-miss); }
+.tag .num  { font-weight: var(--fw-semi); }
+
+/* ---------- 3. 口径句:紧贴概念对下方 ---------- */
+.card__scope {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-2);
+}
+.card__scope::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-gap);
+}
+
+/* ---------- 通用区块:细线分隔 + 安静的小标题 ---------- */
+.sec {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: var(--line) solid var(--line-color);
+}
+.sec__title {
+  margin-bottom: var(--sp-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: var(--fw-semi);
+  color: var(--text-2);
+}
+
+/* ---------- 4. 两步证据链:A → 中介 → B,用主色 ---------- */
+.chain__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4rem, 0.6fr) minmax(0, 1fr) minmax(4rem, 0.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+}
+.chain__node {
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--line) solid var(--indigo);
+  border-radius: var(--radius);
+  background: var(--bg);
+  line-height: var(--lh-small);
+  overflow-wrap: anywhere;
+}
+.chain__edge {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-1);
+  text-align: center;
+}
+.chain__line {
+  position: relative;
+  height: var(--line);
+  background: var(--indigo);
+}
+.chain__line::after {            /* 箭头(向右) */
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  border-left: 6px solid var(--indigo);
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+}
+.chain__count {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-2);
+}
+
+/* ---------- 5. 路径论文列表:零斑马纹,仅底部细线 ---------- */
+.papers-wrap { overflow-x: auto; }
+.papers {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.papers th,
+.papers td {
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) 0;
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: var(--line) solid var(--line-color);
+}
+.papers th {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semi);
+  color: var(--text-2);
+  background: var(--surface);
+}
+.papers td:first-child,
+.papers th:first-child {          /* 移动端横向滚动时固定首列 */
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  min-width: 14rem;
+}
+.papers__venue { color: var(--text-2); }
+.papers__year  { white-space: nowrap; }
+
+/* ---------- 6. 逐年热度曲线:两条细线,无填充、无数据点 ---------- */
+.trend__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.trend__axis { stroke: var(--chart-axis); stroke-width: var(--line); fill: none; }
+.trend__line { fill: none; stroke-width: var(--line-chart); stroke-linejoin: round; stroke-linecap: round; }
+.trend__line--a { stroke: var(--chart-main); }
+.trend__line--b { stroke: var(--chart-aux); }
+
+.trend__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.trend__key { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.trend__key::before {
+  content: "";
+  width: 16px;
+  height: 0;
+  border-top: var(--line-chart) solid var(--chart-main);
+}
+.trend__key--b::before { border-top-color: var(--chart-aux); }
+
+.trend__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+.trend__fact-row { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+.trend__fact { display: flex; gap: var(--sp-1); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-2); }
+.trend__fact dd { color: var(--text); }
+
+/* ---------- 7. 阅读路线:编号 = 真实顺序 ---------- */
+.route { counter-reset: step; }
+.route__item {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2ch 1fr;
+  column-gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: var(--line) solid var(--line-color);
+}
+.route__item::before {
+  content: counter(step);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-2);
+}
+.route__title { font-size: var(--fs-body); line-height: var(--lh-small); }
+.route__why   { grid-column: 2; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-2); }
+
+/* ---------- 8. 导出:最轻,靠右描边次按钮 ---------- */
+.card__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: var(--line) solid var(--line-color);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 640px) {
+  .card { padding: var(--sp-3); }
+
+  .pair { flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+  .pair__link { flex-direction: column; flex: none; min-width: 0; height: 48px; gap: var(--sp-2); }
+  .pair__link::before,
+  .pair__link::after { width: var(--line); height: auto; }
+
+  .chain__list { grid-template-columns: minmax(0, 1fr); }
+  .chain__edge { flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--sp-2); }
+  .chain__line { width: var(--line); height: 24px; margin-left: var(--sp-3); }
+  .chain__line::after {            /* 箭头改为向下 */
+    right: auto; left: -3px; top: auto; bottom: 0;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 6px solid var(--indigo);
+    border-bottom: 0;
+  }
+}

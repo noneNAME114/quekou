@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选题卡 · 缺口</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/card.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="auditbar">
+  <div class="wrap">
+    <span>预注册 <b>commit <span class="num">3982af69</span> · 签名标签 <span class="num">prereg-v3.2</span></b></span>
+    <span>语料 SHA-256 <button type="button" class="hashcopy num" data-hash="9b09ef9a58669317da424df7dad0b2dbe00fe9c29b47662ed1e1475b70228f23" title="点击复制完整哈希">9b09ef9a…2f23</button></span>
+    <span>语料 <b class="num">9,523,976</b> 篇（标题与摘要）</span>
+    <span><b>回测与证据链生成全程未使用大模型</b></span>
+    <span><a href="method.html">方法与审计</a></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sitenav" aria-label="站点">
+    <a class="sitenav__brand" href="index.html">缺口</a>
+    <a href="index.html">首屏</a>
+    <a href="awards.html">开奖页</a>
+    <a href="checkup.html">概念体检</a>
+    <a href="method.html">方法与审计</a>
+  </nav>
+</div>
+
+<main class="wrap page">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="index.html">首屏</a><span>/</span><a href="awards.html">开奖页</a><span>/</span><span>选题卡</span>
+  </nav>
+  <div id="mock-slot"></div>
+  <div id="card-slot" aria-live="polite"></div>
+  <div class="exports" id="exports" hidden>
+    <span>导出本卡：</span>
+    <button type="button" class="btn btn--secondary" data-export="md">Markdown</button>
+    <button type="button" class="btn btn--secondary" data-export="csv">CSV（路径论文）</button>
+    <button type="button" class="btn btn--secondary" data-export="bib">BibTeX</button>
+  </div>
+</main>
+
+<div class="wrap">
+  <p class="gapbar">在本库 952 万篇论文标题与摘要中未检出共现。</p>
+  <footer class="sitefoot">
+    <span>《缺口》 · 选题检出与可行性体检</span>
+    <span>语料：论文标题与摘要 · 三个公开来源</span>
+  </footer>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var Q = window.Quekou;
+  var id = new URLSearchParams(location.search).get("id");
+  var slot = document.getElementById("card-slot");
+  Q.loadData("cards").then(function (data) {
+    Q.mockBanner(data, document.getElementById("mock-slot"));
+    var card = (data.cards || []).filter(function (c) { return c.id === id; })[0];
+    if (!card) {
+      slot.innerHTML = '<p class="empty-note">未找到这张选题卡。回<a href="awards.html">开奖页</a>看完整清单。</p>';
+      return;
+    }
+    document.title = "选题卡 · " + card.pair.a.name + " × " + card.pair.b.name + " · 缺口";
+    slot.innerHTML = Q.renderCard(card);
+    var foot = slot.querySelector(".card__foot");
+    if (foot) foot.remove(); /* 详情页用下方导出区,去掉卡内自链接页脚 */
+    var ex = document.getElementById("exports");
+    ex.hidden = false;
+    ex.querySelectorAll("[data-export]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        Q.exportCard(card, btn.getAttribute("data-export"));
+      });
+    });
+  }).catch(function () {
+    slot.innerHTML = '<p class="empty-note">选题卡数据加载失败。</p>';
+  });
+})();
+</script>
+</body>
+</html>

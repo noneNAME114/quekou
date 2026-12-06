@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方法与审计 · 缺口</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/card.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    /* 方法页局部组件:只引用 tokens.css 变量,不写裸色值 */
+    .m-sec { display: grid; gap: var(--sp-3); align-content: start; }
+    .m-h { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-semi); border-top: 2px solid var(--indigo); padding-top: var(--sp-3); }
+    .m-h .no { font-family: var(--font-mono); color: var(--text-2); font-weight: var(--fw-regular); margin-right: var(--sp-2); }
+    .kv { border-top: var(--line) solid var(--line-color); }
+    .kv .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); padding-block: var(--sp-2); border-bottom: var(--line) solid var(--line-color); font-size: var(--fs-small); }
+    .kv dt { color: var(--text-2); flex: 0 0 11rem; }
+    .kv dd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+    .kv dd.plain { font-family: var(--font-serif); }
+    .prose { max-width: var(--measure); }
+    .prose p + p { margin-top: var(--sp-2); }
+    .hashblock { display: grid; gap: var(--sp-1); font-size: var(--fs-small); }
+    .hashblock .lab { color: var(--text-2); font-family: var(--font-sans); }
+    .hashfull { word-break: break-all; font-family: var(--font-mono); font-size: var(--fs-caption); line-height: var(--lh-caption); text-align: left; }
+    .entry { border-left: 3px solid var(--accent-gap); background: var(--surface); padding: var(--sp-3) var(--sp-4); display: grid; gap: var(--sp-3); font-size: var(--fs-small); line-height: var(--lh-small); }
+    .entry h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-semi); }
+    .entry dl { display: grid; gap: var(--sp-2); }
+    .entry dl > div { display: flex; gap: var(--sp-3); }
+    .entry dt { color: var(--text-2); flex: 0 0 5.5rem; font-family: var(--font-sans); font-weight: var(--fw-semi); }
+    .entry dd { min-width: 0; }
+    .pending { color: var(--status-miss); font-weight: var(--fw-medium); }
+    .src { color: var(--text-2); font-size: var(--fs-caption); }
+  </style>
+</head>
+<body>
+
+<header class="auditbar">
+  <div class="wrap">
+    <span>预注册 <b>commit <span class="num">3982af69</span> · 签名标签 <span class="num">prereg-v3.2</span></b></span>
+    <span>语料 SHA-256 <button type="button" class="hashcopy num" data-hash="9b09ef9a58669317da424df7dad0b2dbe00fe9c29b47662ed1e1475b70228f23" title="点击复制完整哈希">9b09ef9a…2f23</button></span>
+    <span>语料 <b class="num">9,523,976</b> 篇（标题与摘要）</span>
+    <span><b>回测与证据链生成全程未使用大模型</b></span>
+    <span><a href="method.html">方法与审计</a></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sitenav" aria-label="站点">
+    <a class="sitenav__brand" href="index.html">缺口</a>
+    <a href="index.html">首屏</a>
+    <a href="awards.html">开奖页</a>
+    <a href="checkup.html">概念体检</a>
+    <a href="method.html" aria-current="page">方法与审计</a>
+  </nav>
+</div>
+
+<main class="wrap page">
+
+  <div>
+    <h1 class="page__title">方法与审计</h1>
+    <p class="lede">本页汇总语料、预注册、词表口径、数据纠正记录与回测设计。全站每个头部数字的定义与出处都在第 6 节列明；页面上的数字只从预计算数据文件渲染，不在 HTML 里另写第二份。</p>
+  </div>
+
+  <section class="m-sec" aria-label="语料">
+    <h2 class="m-h"><span class="no">1</span>语料</h2>
+    <dl class="kv">
+      <div class="row"><dt>总量</dt><dd>9,523,976 篇</dd></div>
+      <div class="row"><dt>内容层</dt><dd class="plain">论文标题与摘要（无作者、期刊、关键词字段）</dd></div>
+      <div class="row"><dt>来源</dt><dd class="plain">OpenAlex / Crossref / Europe PMC 三个公开来源</dd></div>
+      <div class="row"><dt>快照文件</dt><dd>merged_final.jsonl · 9,873,132,749 字节</dd></div>
+      <div class="row"><dt>冻结后处置</dt><dd class="plain">只读，窗口内不增删；去重口径见预注册 §1</dd></div>
+    </dl>
+    <div class="hashblock">
+      <span class="lab">语料 SHA-256（点击复制完整值，可自行校验手中的副本是否为同一快照）</span>
+      <button type="button" class="hashcopy hashfull" data-hash="9b09ef9a58669317da424df7dad0b2dbe00fe9c29b47662ed1e1475b70228f23" title="点击复制完整哈希">9b09ef9a58669317da424df7dad0b2dbe00fe9c29b47662ed1e1475b70228f23</button>
+    </div>
+    <div class="restable-wrap">
+      <table class="restable">
+        <thead><tr><th>分区</th><th>年份</th><th>篇数</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td class="num">P1</td><td class="num">≤2018</td><td class="num">9,123,230</td><td>词表构建、共现图与押注集</td></tr>
+          <tr><td class="num">P2</td><td class="num">2019–2022</td><td class="num">76,443</td><td>回测 A 判卷窗口</td></tr>
+          <tr><td class="num">P3</td><td class="num">2023–2025</td><td class="num">55,039</td><td>封存盲测（回测 B 标签期），见下</td></tr>
+          <tr><td class="num">P0</td><td class="num">2026 及以后＋年份不可解析</td><td class="num">269,264</td><td>不进任何图与回测，仅在拆分时计数</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p><b>封存方式。</b>P3 在拆分后立即加密封存（密文保存、明文删除）。在回测 B 参数冻结之前，P3 的明文、匹配结果与位图索引都不存在，流水线不对 P3 做任何共现累积；仅允许在拆分同一遍统计其逐年行数与字段空值数。封存文件 SHA-256：<button type="button" class="hashcopy hashfull" data-hash="810e958845eb57af88532758bdc5dc9f0ef9f7cbd1b9218897db6519eb56e6c7" title="点击复制完整哈希">810e958845eb57af88532758bdc5dc9f0ef9f7cbd1b9218897db6519eb56e6c7</button>揭晓时间：<span class="num">2026-12-19</span>，决赛现场。本站不公布任何封存集结果。</p>
+    </div>
+  </section>
+
+  <section class="m-sec" aria-label="预注册">
+    <h2 class="m-h"><span class="no">2</span>预注册</h2>
+    <div class="hashblock">
+      <span class="lab">预注册文件 SHA-256（点击复制完整值）</span>
+      <button type="button" class="hashcopy hashfull" data-hash="9f0fac2cf15246c9e8c5000bc80a536bd84da067cdbbb433ef9bf700dda1dc7c" title="点击复制完整哈希">9f0fac2cf15246c9e8c5000bc80a536bd84da067cdbbb433ef9bf700dda1dc7c</button>
+    </div>
+    <dl class="kv">
+      <div class="row"><dt>存证</dt><dd class="plain">项目仓库首个提交 <span class="num">3982af69</span> · 签名标签 <span class="num">prereg-v3.2</span>，以远程推送事件时间与签名标签为准</dd></div>
+      <div class="row"><dt>锁定时点</dt><dd class="plain">团队看到任何回测结果之前</dd></div>
+      <div class="row"><dt>随机种子</dt><dd>MASTER_SEED = 20261205（按用途派生独立子流）</dd></div>
+    </dl>
+    <div class="prose">
+      <p><b>锁定的内容。</b>阈值与通过线（主张强/弱分级、降级触发条件）、共现口径（按一篇论文的全部概念集合计共现；候选对的「训练期共现为 0」须按全量概念集合定向回查确认）、基线定义（R1–R6，见第 5 节）、随机种子、误报率处置线（见第 5 节）。</p>
+      <p><b>变更规则。</b>预注册正文推送后冻结。此后任何修改只能以追加提交方式进行，写明改了什么、为什么、何时，且不得追溯改变已产生结果的评价；数据层面的纠正以补遗形式追加记录（见第 4 节）。</p>
+    </div>
+  </section>
+
+  <section class="m-sec" aria-label="词表构建口径">
+    <h2 class="m-h"><span class="no">3</span>词表构建口径</h2>
+    <dl class="kv">
+      <div class="row"><dt>构建数据</dt><dd class="plain">只取 P1（≤2018）；标签期数据不参与词表构建</dd></div>
+      <div class="row"><dt>df 下限</dt><dd>50（按全训练期计数）</dd></div>
+      <div class="row"><dt>df 上限</dt><dd>45,616 = P1 总篇数 9,123,230 × 0.5%（取整）</dd></div>
+      <div class="row"><dt>截断上限</dt><dd class="plain">英文 300,000 条 / 中文 500,000 条，超限按 df 降序截断</dd></div>
+      <div class="row"><dt>匹配</dt><dd class="plain">按词表分遍匹配（最左最长）；回测词表与产品词表分开构建，不混用</dd></div>
+    </dl>
+    <div class="restable-wrap">
+      <table class="restable">
+        <thead><tr><th>词表</th><th>条数</th><th>SHA-256</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>英文词表 V_A</td>
+            <td class="num">300,000</td>
+            <td><button type="button" class="hashcopy hashfull" data-hash="7fa0a586e63f4299b962d1d42e765b8571d6744d8c080c8b483cb9a36713cb26" title="点击复制完整哈希">7fa0a586e63f4299b962d1d42e765b8571d6744d8c080c8b483cb9a36713cb26</button></td>
+          </tr>
+          <tr>
+            <td>中文词表 V_A</td>
+            <td class="pending">[待填 · 重建中]</td>
+            <td class="pending">[待填 · 重建中]（重建完成并双线对账后填入，见第 4 节）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="m-sec" aria-label="数据纠正记录">
+    <h2 class="m-h"><span class="no">4</span>数据纠正记录</h2>
+    <article class="entry">
+      <h3>纠正 2026-12-05 · 语言标记（lang 字段）不可用，改按文本检测分流</h3>
+      <dl>
+        <div><dt>发现</dt><dd>队员机器在分片抽取前的例行自检中发现：一片标为中文的记录几乎不含中文字符，遂停机上报。随后全量复核证实这是系统性问题，不是单片异常。</dd></div>
+        <div><dt>证据</dt><dd>VM 侧分层抽样（每 20 行取 1，共 460,212 条）实测：标为 zh 的分片 99.996% 来自 OpenAlex，其 P1 部分仅 29.4% 含中文字符、70.6% 实为英文文献；标为 en 的分片 99.97% 为真英文。全量文本检测复核的交叉计数：P1 中 4,124,374 篇英文文献被标为中文，真中文 P1 共 1,688,253 篇（占 P1 的 18.50%）。根源：语料合并时 lang 字段按来源批次赋值，该字段实为来源标记，不是语言标记。原中文词表即建在此污染池上，存活词中混入约 4.8 万条英文字符碎片。</dd></div>
+        <div><dt>处置</dt><dd>① 分流弃用 lang 字段（仅保留为元数据），改按文本检测：标题＋摘要中 CJK 表意字（U+3400–4DBF、U+4E00–9FFF、U+F900–FAFF）合计 ≥20 判中文路径，否则判英文路径；规则对全语料、全分区统一适用，确定性、无随机。② 原中文词表作废，仅以检测为中文的 P1 记录重建；英文词表一并以全量真英文 P1 重建，使两套词表口径一致。③ 抽取脚本同步升至 v2 并重新冻结（SHA-256 前 8 位 <span class="num">8be92c88</span>），全员开跑前核对脚本哈希。④ 本纠正以《抽取规格补遗 v2》形式追加记入预注册仓库。</dd></div>
+        <div><dt>影响范围</dt><dd>方法、阈值、基线与回测口径均未改动；改动的只是被错误元数据污染的分流依据，属数据完整性纠正。纠正发生在任何回测结果产生之前。</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="m-sec" aria-label="回测设计">
+    <h2 class="m-h"><span class="no">5</span>回测设计</h2>
+    <div class="restable-wrap">
+      <table class="restable">
+        <thead><tr><th>阶段</th><th>训练</th><th>标签（判卷）</th><th>规则</th></tr></thead>
+        <tbody>
+          <tr><td>回测 A（调参）</td><td class="num">≤2018</td><td class="num">2019–2022</td><td>评分权重只允许在此段调整（预注册小网格）</td></tr>
+          <tr><td>冻结</td><td colspan="2">参数与代码哈希提交进仓库</td><td>冻结后参数不再改动</td></tr>
+          <tr><td>回测 B（封存盲测）</td><td class="num">≤2022</td><td class="num">2023–2025（P3）</td><td>只跑一次，结果无论强弱全量报告</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p><b>基线。</b>主基线为度数匹配随机基线（R2）：在同一资格池内按 log-df 分 10 桶抽样，抽样分布与我方候选一致，重复 1,000 次取均值；另有 R1 纯随机、R3 仅按 df 乘积排序、R4 仅按增长率排序、R5 仅按 Adamic–Adar 单特征排序，R6 嵌入基线只报告、不进任何通过/降级判定。命中率的读法固定为「命中数 / 押注数」，与基线同屏呈现。</p>
+      <p><b>误报率处置线 15%。</b>回测之外另做外部验尸：从全量候选中随机抽 30 对，用 OpenAlex 标题＋摘要检索（带年份截止）复核本库「未检出共现」是否被外部推翻。n=30 只作预警：点估计 &gt;15% 则扩样至 n=100，以 n=100 推翻率的 95% 置信区间下界 &gt;15% 为准，机械触发产品定位与叙事降级；最终 50 张公示卡适用同一规则。推翻率的点估计与置信区间两种结果都照常公示。</p>
+      <p><b>零大模型。</b>概念抽取是规则匹配，共现与路径是图算法，排名由预注册规则决定；回测、打分与证据链生成全程未使用大模型。</p>
+    </div>
+  </section>
+
+  <section class="m-sec" aria-label="全站数字口径表">
+    <h2 class="m-h"><span class="no">6</span>全站数字口径表</h2>
+    <div class="restable-wrap">
+      <table class="restable">
+        <thead><tr><th>数字</th><th>值</th><th>定义</th><th>数据出处</th></tr></thead>
+        <tbody>
+          <tr><td>语料篇数</td><td class="num">9,523,976 篇</td><td>三公开来源标题＋摘要去重合并后的冻结快照篇数</td><td class="src">固定事实（全站审计条）；快照哈希见第 1 节</td></tr>
+          <tr><td>建词表数据（P1）</td><td class="num">9,123,230 篇</td><td>≤2018 分区篇数，词表构建与押注集的数据范围；df 上限的分母</td><td class="src">固定事实（首屏）；分区定义见第 1 节</td></tr>
+          <tr><td>英文词表条数</td><td class="num">300,000 条</td><td>df ∈ [50, 45,616] 后按 df 降序截断得到的英文概念数</td><td class="src">词表构建产出；哈希见第 3 节</td></tr>
+          <tr><td>中文词表条数</td><td class="pending">[待填 · 重建中]</td><td>同上口径的中文概念数</td><td class="src">词表重建产出；见第 4 节</td></tr>
+          <tr><td>押注对数</td><td class="pending">[待填]</td><td>按预注册规则选出的候选概念对总数，即命中率的分母</td><td class="src">data/awards.json · totals.predicted</td></tr>
+          <tr><td>命中数</td><td class="pending">[待填]</td><td>押注对中在判卷窗口检出共现并达到正例阈值的对数</td><td class="src">data/awards.json · totals.hits</td></tr>
+          <tr><td>基线命中率</td><td class="pending">[待填]</td><td>度数匹配随机基线（R2）在同一资格池的命中率，与本方法同屏对比</td><td class="src">data/awards.json · methods[]</td></tr>
+          <tr><td>概念体检覆盖数</td><td class="pending">[待填]</td><td>体检页可查询的概念总数（预计算：选题卡涉及概念＋词表高频概念）</td><td class="src">data/concepts/index.json</td></tr>
+          <tr><td>封存集篇数</td><td class="num">55,039 篇</td><td>P3（2023–2025）封存篇数，未开封</td><td class="src">固定事实（开奖页封存块）；封存哈希见第 1 节</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="m-sec" aria-label="复现说明">
+    <h2 class="m-h"><span class="no">7</span>复现说明</h2>
+    <div class="prose">
+      <p>本站为纯静态站：全部计算成本前置到构建期，页面上的每个数字都来自同一份冻结快照的预计算结果。选题卡读 <span class="num">data/cards.json</span>，开奖页读 <span class="num">data/awards.json</span>，概念体检读 <span class="num">data/concepts/</span> 下的索引与分片文件；除站内静态文件外，页面运行时不发出任何网络请求，因此不存在运行时漂移。五台机器分片抽取的产出在合并前逐片做行数与 SHA-256 校验。本页所列哈希均可点击复制，供逐项核对。</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <p class="gapbar">在本库 952 万篇论文标题与摘要中未检出共现。</p>
+  <footer class="sitefoot">
+    <span>《缺口》 · 选题检出与可行性体检</span>
+    <span>语料：论文标题与摘要 · 三个公开来源</span>
+  </footer>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

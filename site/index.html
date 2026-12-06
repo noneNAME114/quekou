@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缺口 · 把预言押在 2019</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/card.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="auditbar">
+  <div class="wrap">
+    <span>预注册 <b>commit <span class="num">3982af69</span> · 签名标签 <span class="num">prereg-v3.2</span></b></span>
+    <span>语料 SHA-256 <button type="button" class="hashcopy num" data-hash="9b09ef9a58669317da424df7dad0b2dbe00fe9c29b47662ed1e1475b70228f23" title="点击复制完整哈希">9b09ef9a…2f23</button></span>
+    <span>语料 <b class="num">9,523,976</b> 篇（标题与摘要）</span>
+    <span><b>回测与证据链生成全程未使用大模型</b></span>
+    <span><a href="method.html">方法与审计</a></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sitenav" aria-label="站点">
+    <a class="sitenav__brand" href="index.html">缺口</a>
+    <a href="index.html" aria-current="page">首屏</a>
+    <a href="awards.html">开奖页</a>
+    <a href="checkup.html">概念体检</a>
+    <a href="method.html">方法与审计</a>
+  </nav>
+</div>
+
+<main class="wrap page">
+
+  <section class="hero">
+    <div>
+      <h1 class="hero__claim">别的项目告诉你现在是什么；《缺口》敢把预言押在 2019，用 2019–2022 的真实论文判卷。</h1>
+      <p class="hero__sub">在本库 952 万篇论文标题与摘要里，先用 2019 年之前的数据检出从未共现、却同享一个中介概念的概念对，再用 2019–2022 年的真实论文逐一核对：命中与未命中，全部公开。</p>
+    </div>
+    <dl class="hero__nums">
+      <div class="row"><dt>语料总量</dt><dd>9,523,976 篇</dd></div>
+      <div class="row"><dt>建词表数据（≤2018）</dt><dd>9,123,230 篇</dd></div>
+      <div class="row"><dt>判卷窗口</dt><dd>2019–2022</dd></div>
+      <div class="row"><dt>封存集（2023–2025）</dt><dd>55,039 篇 · 未开封</dd></div>
+    </dl>
+  </section>
+
+  <section aria-label="概念检索">
+    <form class="searchbox" id="search-form" action="checkup.html" method="get">
+      <input type="search" name="q" id="search-input" placeholder="输入你研究领域的概念，如：图神经网络" aria-label="概念检索">
+      <button type="submit" class="btn btn--primary">查询</button>
+    </form>
+    <div class="chips" id="chips"><span>示例概念：</span></div>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+  </section>
+
+  <section aria-label="评委导览">
+    <div class="guide">
+      <div class="guide__step"><span class="n">第 1 步 · 30 秒</span><b>看审计条</b><p>预注册 commit、语料哈希、零大模型声明，逐项可核对，哈希点击可复制完整值。</p></div>
+      <div class="guide__step"><span class="n">第 2 步 · 60 秒</span><b>去<a href="awards.html">开奖页</a></b><p>命中率与基线同屏，命中和未命中的完整清单同表列出，不挑数据。</p></div>
+      <div class="guide__step"><span class="n">第 3 步 · 60 秒</span><b>查自己的概念</b><p>在上方输入框输入你领域的概念，看逐年篇数、共现近邻与缺口伙伴。</p></div>
+      <div class="guide__step"><span class="n">第 4 步 · 30 秒</span><b>看封存集</b><p>2023–2025 封存集的规则与哈希已公示，结果未开封，2026-12-19 决赛现场揭晓。</p></div>
+    </div>
+  </section>
+
+  <section aria-label="示范选题卡">
+    <h2 class="page__title" style="font-size: var(--fs-h2);">示范选题卡</h2>
+    <p class="lede">按预定规则选出的回测命中案例长这样：先结论、后证据、再行动。</p>
+    <div id="mock-slot" style="margin-top: var(--sp-3);"></div>
+    <div class="demo-grid" style="margin-top: var(--sp-4);">
+      <div id="demo-card"></div>
+      <aside class="readnotes" aria-label="这张卡怎么读">
+        <h3>这张卡怎么读</h3>
+        <ol>
+          <li><b>概念对与排名。</b>右上角的排名来自预注册里写死的规则，不做事后挑选。</li>
+          <li><b>两步证据链。</b>两个概念从未共现，但都与中介概念共现；边上的数字是支撑篇数。</li>
+          <li><b>逐年热度与阅读路线。</b>曲线只画到 2018 年——押注只用 2019 年之前的数据；路线按证据链顺序排。</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <p class="gapbar">在本库 952 万篇论文标题与摘要中未检出共现。</p>
+  <footer class="sitefoot">
+    <span>《缺口》 · 选题检出与可行性体检</span>
+    <span>语料：论文标题与摘要 · 三个公开来源</span>
+  </footer>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var Q = window.Quekou;
+  /* 示范卡:取第一张命中卡 */
+  Q.loadData("cards").then(function (data) {
+    Q.mockBanner(data, document.getElementById("mock-slot"));
+    var demo = (data.cards || []).filter(function (c) { return c.state === "hit"; })[0] || (data.cards || [])[0];
+    if (demo) document.getElementById("demo-card").innerHTML = Q.renderCard(demo);
+  });
+  /* 示例概念 chips:来自概念索引 */
+  fetch("data/concepts/index.json").catch(function(){ return null; }).then(function(r){
+    return r && r.ok ? r.json() : fetch("data/concepts/index.mock.json").then(function(x){ return x.json(); });
+  }).then(function (idx) {
+    var box = document.getElementById("chips");
+    (idx.concepts || []).slice(0, 5).forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = c.name;
+      b.addEventListener("click", function () {
+        location.href = "checkup.html?c=" + encodeURIComponent(c.name);
+      });
+      box.appendChild(b);
+    });
+  }).catch(function () {});
+  /* 搜索:按前缀分片查询,结果直达体检页 */
+  var input = document.getElementById("search-input");
+  var results = document.getElementById("search-results");
+  var timer = null;
+  function renderResults(list) {
+    if (!list.length) {
+      results.innerHTML = input.value.trim() ? '<p class="search-none">未检出以此开头、且已建档的概念。</p>' : "";
+      return;
+    }
+    results.innerHTML = list.map(function (c) {
+      return '<a href="checkup.html?c=' + encodeURIComponent(c.name) + '"><span>' +
+        Q.esc(c.name) + '</span><span class="lang">' + Q.esc(Q.LANG_LABEL[c.lang] || "") + '</span></a>';
+    }).join("");
+  }
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      Q.searchConcepts(input.value).then(renderResults);
+    }, 120);
+  });
+  document.getElementById("search-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    Q.searchConcepts(input.value).then(function (list) {
+      if (list.length) location.href = "checkup.html?c=" + encodeURIComponent(list[0].name);
+      else location.href = "checkup.html?q=" + encodeURIComponent(input.value.trim());
+    });
+  });
+})();
+</script>
+</body>
+</html>

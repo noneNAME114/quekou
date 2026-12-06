@@ -1,0 +1,225 @@
+/* ==========================================================================
+   《缺口》设计令牌 v1.0
+   用法:所有页面先引入本文件,再引入组件样式(如 card.css)。
+   纪律:组件内只引用变量,不写裸十六进制。
+   ========================================================================== */
+
+/* ---------- 0. 字体(自托管、中文子集化;文件缺失时自动走回退栈) ---------- */
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../fonts/NotoSerifSC-subset.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../fonts/NotoSansSC-subset.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/SourceSerif4-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- 1. 色彩:原始色板 ---------- */
+  --paper:        #FAF8F3; /* 纸白:页面底色 */
+  --paper-2:      #F1EEE6; /* 浅纸:卡片底、表头、审计条、口径条 */
+  --rule:         #D9D4C7; /* 墨线:1px 分隔线 */
+  --ink:          #1C1B19; /* 墨黑:标题、正文 */
+  --ink-2:        #5E5A52; /* 灰褐:说明、元数据 */
+  --ink-3:        #8C877C; /* 浅灰褐:仅用于坐标轴线等图形元素,不用于文字 */
+  --indigo:       #1F3A5F; /* 主色:链接、主按钮、证据链、图表主线 */
+  --brick:        #A63D2F; /* 强调色:只代表"缺口"本身 */
+  --green:        #2F6B4F; /* 辅色·命中 */
+  --ochre:        #9A6B1E; /* 辅色·未命中(图形用) */
+  --ochre-ink:    #85591A; /* 未命中文字用,对比度 ≥ 4.5:1 */
+  --slate:        #8DA0B8; /* 图表辅助:对照线、基线 */
+
+  /* ---------- 2. 色彩:语义别名(组件只用这一层) ---------- */
+  --bg:             var(--paper);
+  --surface:        var(--paper-2);
+  --line-color:     var(--rule);
+  --text:           var(--ink);
+  --text-2:         var(--ink-2);   /* 文字最浅只到这一档 */
+  --link:           var(--indigo);
+  --accent-gap:     var(--brick);
+  --status-hit:     var(--green);
+  --status-miss:    var(--ochre-ink);
+  --chart-main:     var(--indigo);
+  --chart-aux:      var(--slate);
+  --chart-axis:     var(--ink-3);
+  --focus-ring:     var(--indigo);
+
+  /* ---------- 3. 字体族 ---------- */
+  --font-serif: "Noto Serif SC", "Source Serif 4", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans:  "Noto Sans SC", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono:  "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* ---------- 4. 字号阶梯(基准 16px,比例约 1.25) ---------- */
+  --fs-display: clamp(2rem, 1.2rem + 3vw, 2.75rem); /* 44px,仅首屏主张一处 */
+  --fs-h1:      2rem;       /* 32 */
+  --fs-h2:      1.5rem;     /* 24 */
+  --fs-h3:      1.1875rem;  /* 19 */
+  --fs-body:    1rem;       /* 16 */
+  --fs-small:   0.875rem;   /* 14 */
+  --fs-caption: 0.75rem;    /* 12,最小值 */
+
+  --lh-display: 1.25;
+  --lh-h1:      1.3;
+  --lh-h2:      1.35;
+  --lh-h3:      1.4;
+  --lh-body:    1.75;  /* 中文行高要宽 */
+  --lh-small:   1.6;
+  --lh-caption: 1.5;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+
+  --measure: 38em;     /* 正文行宽上限,约 34–38 个汉字 */
+
+  /* ---------- 5. 间距(基础单位 8px) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;   /* 卡片内边距、栏间距 */
+  --sp-5: 32px;   /* 表格上下留白 */
+  --sp-6: 48px;   /* 桌面页边 */
+  --sp-7: 72px;   /* 区块之间 */
+  --sp-8: 112px;
+
+  /* ---------- 6. 版心 ---------- */
+  --layout-max: 1120px;
+  --gutter:     var(--sp-4);
+  --page-pad:   var(--sp-6);
+
+  /* ---------- 7. 线与形 ---------- */
+  --radius:      2px;
+  --line:        1px;
+  --line-chart:  1.75px;
+  --lift:        0 1px 0 var(--rule);   /* 唯一允许的"阴影":纸张叠压感 */
+
+  /* ---------- 8. 动效 ---------- */
+  --t-fast: 150ms;   /* 仅用于颜色/下划线过渡 */
+
+  /* ---------- 9. 控件 ---------- */
+  --control-h:  40px;
+  --search-h:   56px;
+  --row-h:      36px;   /* 数据表行高 */
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-pad: 20px;
+    --fs-h1: 1.625rem;
+    --fs-h2: 1.3125rem;
+  }
+}
+
+/* ==========================================================================
+   基础重置与通用件
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--sp-6); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color var(--t-fast), text-decoration-color var(--t-fast);
+}
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* 版心 */
+.wrap {
+  max-width: var(--layout-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* 数字、哈希:等宽 + 等宽数字 */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 按钮:主按钮仅留给"搜索/查询"一个动作 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: var(--line) solid var(--indigo);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+.btn--primary   { background: var(--indigo); color: var(--paper); }
+.btn--primary:hover { background: var(--ink); border-color: var(--ink); }
+.btn--secondary { background: transparent; color: var(--indigo); }
+.btn--secondary:hover { background: var(--indigo); color: var(--paper); }
+
+/* ---------- 口径条:每页固定位置(页脚之上、版心底部),文案固定,不随内容折叠 ----------
+   文案必须原文:在本库 952 万篇论文标题与摘要中未检出共现。 */
+.gapbar {
+  background: var(--surface);
+  border-top: var(--line) solid var(--rule);
+  border-left: 3px solid var(--accent-gap);
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>概念体检 · 缺口</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/card.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="auditbar">
+  <div class="wrap">
+    <span>预注册 <b>commit <span class="num">3982af69</span> · 签名标签 <span class="num">prereg-v3.2</span></b></span>
+    <span>语料 SHA-256 <button type="button" class="hashcopy num" data-hash="9b09ef9a58669317da424df7dad0b2dbe00fe9c29b47662ed1e1475b70228f23" title="点击复制完整哈希">9b09ef9a…2f23</button></span>
+    <span>语料 <b class="num">9,523,976</b> 篇（标题与摘要）</span>
+    <span><b>回测与证据链生成全程未使用大模型</b></span>
+    <span><a href="method.html">方法与审计</a></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sitenav" aria-label="站点">
+    <a class="sitenav__brand" href="index.html">缺口</a>
+    <a href="index.html">首屏</a>
+    <a href="awards.html">开奖页</a>
+    <a href="checkup.html" aria-current="page">概念体检</a>
+    <a href="method.html">方法与审计</a>
+  </nav>
+</div>
+
+<main class="wrap page">
+
+  <section>
+    <h1 class="page__title">概念体检</h1>
+    <p class="lede">输入一个概念，看它在本库里的逐年篇数、已经共现的近邻，以及与它有证据链相连、但从未共现的缺口伙伴。</p>
+    <form class="searchbox" id="search-form" style="margin-top: var(--sp-4);">
+      <input type="search" id="search-input" placeholder="输入概念名，如：联邦学习" aria-label="概念检索">
+      <button type="submit" class="btn btn--primary">查询</button>
+    </form>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+    <div id="mock-slot" style="margin-top: var(--sp-3);"></div>
+  </section>
+
+  <section id="detail" aria-live="polite"></section>
+
+</main>
+
+<div class="wrap">
+  <p class="gapbar">在本库 952 万篇论文标题与摘要中未检出共现。</p>
+  <footer class="sitefoot">
+    <span>《缺口》 · 选题检出与可行性体检</span>
+    <span>语料：论文标题与摘要 · 三个公开来源</span>
+  </footer>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var Q = window.Quekou;
+  var detail = document.getElementById("detail");
+  var input = document.getElementById("search-input");
+  var results = document.getElementById("search-results");
+
+  function curveSVG(c) {
+    var pts = Q.pointsFromCounts(c.counts);
+    var f = Q.trendFacts(c.years, c.counts);
+    var last = c.counts[c.counts.length - 1];
+    return '<figure><svg class="trend__svg" viewBox="0 0 480 120" role="img" aria-label="' +
+      Q.esc(c.name) + ' 的逐年篇数曲线">' +
+      '<line class="trend__axis" x1="0" y1="119.5" x2="480" y2="119.5"/>' +
+      '<polyline class="trend__line trend__line--a" data-points="' + pts + '" points="' + pts + '"/></svg>' +
+      '<div class="trend__facts"><dl class="trend__fact-row">' +
+      '<div class="trend__fact"><dt>首年</dt><dd class="num">' + f.first_year + '</dd></div>' +
+      '<div class="trend__fact"><dt>峰值</dt><dd class="num">' + f.peak_year + '（' + f.peak_count + ' 篇）</dd></div>' +
+      '<div class="trend__fact"><dt>最近一年</dt><dd class="num">' + f.last_year + '（' + last + ' 篇）</dd></div>' +
+      '</dl></div></figure>';
+  }
+
+  function showConcept(name) {
+    Q.loadConcept(name).then(function (res) {
+      var c = res.concept;
+      Q.mockBanner({ MOCK: res.MOCK }, document.getElementById("mock-slot"));
+      var neighbors = (c.neighbors || []).map(function (n) {
+        return '<a href="checkup.html?c=' + encodeURIComponent(n.name) + '"><span class="cname">' +
+          Q.esc(n.name) + '</span><span class="cnt">共现 ' + n.cooccur + ' 篇</span></a>';
+      }).join("");
+      var partners = (c.gap_partners || []).map(function (p) {
+        var href = p.card_id ? "card.html?id=" + encodeURIComponent(p.card_id)
+                              : "checkup.html?c=" + encodeURIComponent(p.name);
+        return '<a href="' + href + '"><span class="cname">' + Q.esc(p.name) +
+          '</span><span class="cnt">支撑篇数 ' + p.support_papers + ' 篇</span></a>';
+      }).join("");
+      detail.innerHTML =
+        '<h2 class="page__title">' + Q.esc(c.name) + '</h2>' +
+        '<p class="lede">' + Q.esc(Q.LANG_LABEL[c.lang] || "") + '概念 · 逐年篇数（标题与摘要检出）</p>' +
+        '<div style="margin-top: var(--sp-4);">' + curveSVG(c) + '</div>' +
+        '<div class="checkup-grid" style="margin-top: var(--sp-5);">' +
+          '<div><div class="clist"><div class="clist__head">共现近邻</div>' +
+            (neighbors || '<p class="empty-note">暂无已建档的共现近邻。</p>') + '</div></div>' +
+          '<div><p class="scope-caption">以下伙伴与该概念在本库 952 万篇论文标题与摘要中未检出共现，仅以两步证据链相连。</p>' +
+            '<div class="clist"><div class="clist__head"><span class="sq" aria-hidden="true"></span>缺口伙伴</div>' +
+            (partners || '<p class="empty-note">暂无已建档的缺口伙伴。</p>') + '</div></div>' +
+        '</div>';
+    }).catch(function () {
+      detail.innerHTML = '<p class="empty-note">未检出这个概念的建档数据。换个概念试试，或从示例概念开始。</p>';
+    });
+  }
+
+  function renderResults(list) {
+    if (!list.length) {
+      results.innerHTML = input.value.trim() ? '<p class="search-none">未检出以此开头、且已建档的概念。</p>' : "";
+      return;
+    }
+    results.innerHTML = list.map(function (c) {
+      return '<a href="checkup.html?c=' + encodeURIComponent(c.name) + '"><span>' +
+        Q.esc(c.name) + '</span><span class="lang">' + Q.esc(Q.LANG_LABEL[c.lang] || "") + '</span></a>';
+    }).join("");
+  }
+  var timer = null;
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { Q.searchConcepts(input.value).then(renderResults); }, 120);
+  });
+  document.getElementById("search-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    Q.searchConcepts(input.value).then(function (list) {
+      if (list.length) location.href = "checkup.html?c=" + encodeURIComponent(list[0].name);
+      else renderResults(list);
+    });
+  });
+
+  var params = new URLSearchParams(location.search);
+  var cname = params.get("c"), q = params.get("q");
+  if (cname) { input.value = cname; showConcept(cname); }
+  else if (q) {
+    input.value = q;
+    Q.searchConcepts(q).then(function (list) {
+      if (list.length === 1) showConcept(list[0].name);
+      else renderResults(list);
+    });
+  }
+})();
+</script>
+</body>
+</html>
