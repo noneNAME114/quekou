@@ -14,7 +14,7 @@
 2. 输入核对：shard_0.jsonl 行数必须是 1,839,935，SHA-256 前 8 位必须是 7bfebe7b：
    python -c "print(sum(1 for _ in open('shard_0.jsonl',encoding='utf-8')))"
    python -c "import hashlib;print(hashlib.sha256(open('shard_0.jsonl','rb').read()).hexdigest())"
-3. 词表核对：V_A_en.parquet 的 SHA-256 必须是 （队长发放时填入完整 SHA-256：________）；V_A_zh.parquet 的 SHA-256 必须是 （队长发放时填入完整 SHA-256：________）。任一栏位还没填，就是还没放行：不要开跑，回报一行「抽取｜Lewis｜shard_0｜未放行｜词表哈希未发放」。
+3. 词表核对：V_A_en.parquet 的 SHA-256 必须是 83d60934bc9283d0f38cb107cb6de60f9f9d3da2285665896186893e84f05644（已填入：2026-12-06 队长裁定凭笔记本线哈希放行，VM 线对碰转事后验证；若事后对不上，本次产出作废重跑）；V_A_zh.parquet 的 SHA-256 必须是 783588923d3cb7789d3f3de8b651fbe397e19ad66e810060ab3736ec82ea8e62（已填入，2026-12-06 双线对账一致）。任一栏位还没填，就是还没放行：不要开跑，回报一行「抽取｜Lewis｜shard_0｜未放行｜词表哈希未发放」。
 4. 环境自检：Python 版本不低于 3.10；pyarrow 已装（没有就 pip install pyarrow，装不上停下回报）；磁盘剩余不低于 10 GB；关掉系统睡眠，别让机器跑到一半睡过去。
 
 —— 运行 ——
